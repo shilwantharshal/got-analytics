@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game of Thrones Analytics — The Realm in Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-brand" onclick="navigateTo('home')">
+      <span class="nav-logo">//</span>
+      <span class="nav-title">WESTEROS<span class="nav-sub">DATA TERMINAL</span></span>
+    </div>
+    <button class="nav-toggle" id="navToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"       class="nav-link active" data-section="home">REALM</a></li>
+      <li><a href="#characters" class="nav-link" data-section="characters">CHARS</a></li>
+      <li><a href="#houses"     class="nav-link" data-section="houses">HOUSES</a></li>
+      <li><a href="#episodes"   class="nav-link" data-section="episodes">EPISODES</a></li>
+      <li><a href="#network"    class="nav-link" data-section="network">NETWORK</a></li>
+      <li><a href="#deaths"     class="nav-link" data-section="deaths">DEATHS</a></li>
+      <li><a href="#analytics"  class="nav-link" data-section="analytics">ANALYTICS</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════════════ HOME ════════════════ -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">// SEASON 1–8 · 73 EPISODES · 389 CHARACTERS</span>
+        <h1 class="hero-title">
+          <span class="hero-line1">GAME OF</span>
+          <span class="hero-line1">THRONES</span>
+          <span class="hero-line2">ANALYTICS</span>
+        </h1>
+        <div class="hero-divider"><span class="hero-divider-icon">// DATA FROM THE REALM //</span></div>
+        <p class="hero-tagline">When you play the game of thrones, you win or you die.<br>Every death. Every word. Every alliance. Mapped.</p>
+        <div class="hero-stats">
+          <div class="stat-card"><span class="stat-num" id="statChars">0</span><span class="stat-label">Characters</span></div>
+          <div class="stat-card"><span class="stat-num" id="statEpisodes">0</span><span class="stat-label">Episodes</span></div>
+          <div class="stat-card"><span class="stat-num" id="statDeaths">0</span><span class="stat-label">Deaths</span></div>
+          <div class="stat-card"><span class="stat-num" id="statSeasons">0</span><span class="stat-label">Seasons</span></div>
+        </div>
+        <div class="hero-search">
+          <input type="text" id="heroSearch" placeholder="SEARCH CHARACTER — JON SNOW, TYRION..." autocomplete="off">
+          <button id="heroSearchBtn">SEARCH</button>
+        </div>
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+      <div class="scroll-hint">// SCROLL TO EXPLORE //</div>
+    </div>
+
+    <div class="overview-section">
+      <h2 class="section-title">// DATA MODULES</h2>
+      <div class="overview-grid">
+        <div class="overview-card" onclick="navigateTo('characters')">
+          <div class="ov-icon">01</div><h3>CHARACTERS</h3>
+          <p>All 389 characters. Houses, alliances, fates. Filter by allegiance.</p>
+          <span class="ov-cta">// ACCESS →</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('houses')">
+          <div class="ov-icon">02</div><h3>HOUSES</h3>
+          <p>Compare the great houses by screen time, dialogue, and deaths.</p>
+          <span class="ov-cta">// ACCESS →</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('episodes')">
+          <div class="ov-icon">03</div><h3>EPISODES</h3>
+          <p>73 episodes. Scene counts, character arcs, season breakdown.</p>
+          <span class="ov-cta">// ACCESS →</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('network')">
+          <div class="ov-icon">04</div><h3>NETWORK</h3>
+          <p>Force-directed alliance graph. Every major co-appearance mapped.</p>
+          <span class="ov-cta">// ACCESS →</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('deaths')">
+          <div class="ov-icon">05</div><h3>DEATHS</h3>
+          <p>190 confirmed deaths. Top killers. Season lethality index.</p>
+          <span class="ov-cta">// ACCESS →</span>
+        </div>
+        <div class="overview-card" onclick="navigateTo('analytics')">
+          <div class="ov-icon">06</div><h3>ANALYTICS</h3>
+          <p>Dialogue treemaps. Screen time stacks. Location heatmaps.</p>
+          <span class="ov-cta">// ACCESS →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ CHARACTERS ════════════════ -->
+  <section id="characters" class="section">
+    <div class="section-header">
+      <h2 class="section-title">// CHARACTERS</h2>
+      <p class="section-sub">389 characters · filter by house · click for full profile</p>
+    </div>
+    <div class="chars-controls">
+      <input type="text" id="charSearch" placeholder="SEARCH CHARACTERS..." class="filter-input">
+      <div class="house-filters">
+        <button class="house-btn active" data-house="all">ALL</button>
+        <button class="house-btn stark"     data-house="Stark">STARK</button>
+        <button class="house-btn lannister" data-house="Lannister">LANNISTER</button>
+        <button class="house-btn targaryen" data-house="Targaryen">TARGARYEN</button>
+        <button class="house-btn baratheon" data-house="Baratheon">BARATHEON</button>
+        <button class="house-btn greyjoy"   data-house="Greyjoy">GREYJOY</button>
+        <button class="house-btn tyrell"    data-house="Tyrell">TYRELL</button>
+        <button class="house-btn martell"   data-house="Martell">MARTELL</button>
+      </div>
+    </div>
+    <div id="charGrid" class="char-grid"></div>
+    <div id="charModal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ HOUSES ════════════════ -->
+  <section id="houses" class="section">
+    <div class="section-header">
+      <h2 class="section-title">// HOUSES</h2>
+      <p class="section-sub">comparative analysis · screen time · dialogue · deaths</p>
+    </div>
+    <div class="houses-grid">
+      <div class="chart-card full-width">
+        <h3 class="chart-title">SCREEN TIME BY HOUSE (MIN)</h3>
+        <div id="houseScreentimeChart" class="chart-container" style="height:320px"></div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">DIALOGUE BY HOUSE (WORDS)</h3>
+        <div id="houseDialogueChart" class="chart-container" style="height:300px"></div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">DEATHS BY HOUSE</h3>
+        <div id="houseDeathsChart" class="chart-container" style="height:300px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ EPISODES ════════════════ -->
+  <section id="episodes" class="section">
+    <div class="section-header">
+      <h2 class="section-title">// EPISODES</h2>
+      <p class="section-sub">73 episodes · 8 seasons · use slider to filter</p>
+    </div>
+    <div class="season-slider-wrap">
+      <label class="slider-label">SEASON: <span id="seasonLabel">ALL</span></label>
+      <input type="range" id="seasonSlider" min="0" max="8" value="0" class="season-slider">
+      <div class="season-ticks"><span>ALL</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    </div>
+    <div class="episodes-grid">
+      <div class="chart-card full-width">
+        <h3 class="chart-title">UNIQUE CHARACTERS PER SEASON</h3>
+        <div id="episodeCharChart" class="chart-container" style="height:260px"></div>
+      </div>
+      <div class="chart-card full-width">
+        <h3 class="chart-title">TOP 15 — SCREEN TIME (MIN)</h3>
+        <div id="screentimeChart" class="chart-container" style="height:380px"></div>
+      </div>
+      <div class="chart-card full-width">
+        <h3 class="chart-title">EPISODE INDEX</h3>
+        <div id="episodeList" class="episode-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ NETWORK ════════════════ -->
+  <section id="network" class="section">
+    <div class="section-header">
+      <h2 class="section-title">// ALLIANCE NETWORK</h2>
+      <p class="section-sub">force-directed · node size = screen time · edges = shared scenes</p>
+    </div>
+    <div class="network-controls">
+      <span class="network-hint">// DRAG · SCROLL TO ZOOM · CLICK FOR PROFILE</span>
+      <div class="legend" id="networkLegend"></div>
+    </div>
+    <div id="networkViz" class="network-viz"></div>
+    <div id="networkTooltip" class="tooltip"></div>
+  </section>
+
+  <!-- ════════════════ DEATHS ════════════════ -->
+  <section id="deaths" class="section">
+    <div class="section-header">
+      <h2 class="section-title">// THE BODY COUNT</h2>
+      <p class="section-sub">190 confirmed deaths · 8 seasons of carnage</p>
+    </div>
+    <div class="deaths-grid">
+      <div class="chart-card full-width">
+        <h3 class="chart-title">DEATHS PER SEASON</h3>
+        <div id="deathsBarChart" class="chart-container" style="height:300px"></div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">TOP KILLERS</h3>
+        <div id="killersChart" class="chart-container" style="height:380px"></div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">CONFIRMED DEATHS</h3>
+        <div id="victimsList" class="chart-container" style="height:380px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ ANALYTICS ════════════════ -->
+  <section id="analytics" class="section">
+    <div class="section-header">
+      <h2 class="section-title">// DEEP ANALYTICS</h2>
+      <p class="section-sub">dialogue treemap · seasonal arcs · location breakdown</p>
+    </div>
+    <div class="analytics-grid">
+      <div class="chart-card full-width">
+        <h3 class="chart-title">DIALOGUE TREEMAP — WORD COUNT</h3>
+        <div id="dialogueTreemap" class="chart-container" style="height:400px"></div>
+      </div>
+      <div class="chart-card full-width">
+        <h3 class="chart-title">TOP 8 CHARS — SCREEN TIME BY SEASON</h3>
+        <div id="stackedChart" class="chart-container" style="height:400px"></div>
+      </div>
+      <div class="chart-card full-width">
+        <h3 class="chart-title">LOCATIONS — TOTAL SCREEN TIME (MIN)</h3>
+        <div id="locationChart" class="chart-container" style="height:380px"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-sigil">// GOT //</div>
+    <p class="footer-text">WESTEROS ANALYTICS · DATA: HARSHAL SHILWANT'S GOT DATASET</p>
+    <p class="footer-sub">When you play the game of thrones, you win or you die.</p>
+  </footer>
+
+  <div id="pageLoader" class="page-loader">
+    <div class="loader-content">
+      <span class="loader-sigil">GOT</span>
+      <div class="loader-text">LOADING THE REALM</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
